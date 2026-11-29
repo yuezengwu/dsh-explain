@@ -1,12 +1,18 @@
 # DSH 兼容约定
 
-核验日期：2026-11-23（CLI npm latest / next：0.2.2-rc.5；alpha：0.2.3-alpha.2）。
+核验日期：2026-11-29（CLI npm latest / next：0.2.2-rc.5；alpha：0.2.3-alpha.3）。
 
 <a id="current-npm-next-verification"></a>
 
 ## 当前 npm 渠道与验证
 
-CLI 独立核对 `latest=next=0.2.2-rc.5`、`alpha=0.2.3-alpha.2`；store 自身为 `latest=0.1.2-alpha.2`、`next=0.2.2-rc.5`、`alpha=0.2.3-alpha.2`。默认安装继续固定 rc.5；增加 alpha.2 固定源码，保留全部三十三个旧宿主及 SHA。
+### M50：DSH 0.2.3-alpha.3（2026-11-29）
+
+官方 [alpha.3](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3) 固定 `841f76d3c51966375ebed9b25512ebce4ac02079`。CLI 独立核对 `latest=next=0.2.2-rc.5`、`alpha=0.2.3-alpha.3`；store 自身 latest 仍为 0.1.2-alpha.2，next 为 rc.5，alpha 为 alpha.3。保留全部三十四个旧宿主与 SHA，默认仍固定 rc.5。开发 SDK 协调 alpha.3、Cordis 4.2.0-alpha.2、Schemastery 3.20.0-alpha.2；React 19.3.1 / types 19.3 用于开发，peer 同时保留 React 18。客户端继续使用宿主外部 React 和模块表，不内联 React；新动态 UI 包的包根兼容由实际 Web 验证。
+
+原始 alpha.3 store 最小导入仍缺少 Zustand，只对该精确版本追加 Immer / Zustand 依赖修复。发布 SDK 冻结安装、类型、构建、实际 tarball 通过；源码冻结安装和完整 build 10/10、源码链接、类型、109 项测试及构建通过。同一发布依赖 tarball 在固定源码通过 8 个 Web / 3 个 M6 场景，在实际 npm alpha.3 CLI 另通过 8 个 Web 场景，包括旧设置迁移和重启。首轮单元的清单一致性失败来自新增源码行尚未入文档，补齐后通过；业务源码、SQLite schema 4、backup v3 和旧 golden 均不变。
+
+CI 配置覆盖三十五个精确源码宿主和发布包检查；当前提交 / main CI、完整 SHA 安装和产物比对随 PR 保存。alpha.2 与 alpha.3 的宿主 Node 要求均为 `^24.22.3 || >=26.13.1`，本轮采用隔离 Node 24.22.3；旧宿主要求与证据日期保留。alpha.1 仍排除，Explain v0.3.1 的发行支持仍截至 DSH 0.1.6-alpha.2；不增加真实模型、Desktop、账号或 Session 降级验收，不发布新版本或标签。
 
 ### M49：DSH 0.2.3-alpha.2（2026-11-23）
 
@@ -139,6 +145,7 @@ M29（2026-10-09）保留当时十七个版本与 SHA，并增加兼容一致性
 | DSH 0.2.2-rc.4 源码 | `0.2.2-rc.4` | `3f321d32bfe382212a8ed8785c1d47a5a300aa23` | 类型检查、108 项测试、8 个 Web 场景、3 个 M6 场景 |
 | DSH 0.2.2-rc.5 源码 | `0.2.2-rc.5` | `9c2670d3bce5275e0d1610272958121af87787bb` | 类型检查、108 项测试、8 个 Web 场景、3 个 M6 场景 |
 | 官方精确源码 | `0.2.3-alpha.2` | `4b399c39a6d1479cd84ca591b4d7c88e24d38a96` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
+| 官方精确源码 | `0.2.3-alpha.3` | `841f76d3c51966375ebed9b25512ebce4ac02079` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
 
 [官方 0.2.1-rc.3](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.1-rc.3) 于 2026-10-23 15:26:39 UTC 发布，tag 直接固定源码 `1f81c047fc48fa190a683e469daa699857e9afe8`。2026-10-24 核对 CLI npm `latest=0.2.1-rc.2`、`next=0.2.1-rc.3`、`alpha=0.2.1-alpha.5`；store 自身为 `latest=0.1.2-alpha.2`、`next=0.2.1-rc.3`、`alpha=0.2.1-alpha.5`。M36 固定 rc.3 开发发布包，协调锁文件、精确 peer、引擎、清单和 CI，保留全部二十三个旧宿主并扩至二十四版。新的 More 菜单与草稿选项不要求 Explain 改用新接口；原始 store 仍可复现缺失 Zustand，因此只追加 rc.3 精确补丁。业务源码、Host/Client bundle、旧 golden、SQLite schema 4 与 backup v3 不变；TypeRT 产物重新生成。发布包及固定源码验收见 [M36](./ACCEPTANCE.md)，新 Explain 标签、真实 provider、账号模型、Desktop 与 Session 降级不在本轮范围。
 

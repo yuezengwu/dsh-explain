@@ -1,5 +1,9 @@
 # dsh-explain 迭代计划
 
+## M50：DSH 0.2.3-alpha.3（2026-11-29）
+
+协调 React 19 与新版客户端插件 SDK，保留旧宿主和默认 rc.5；三十五个固定宿主、发布包与独立 npm CLI 验证范围见[验收矩阵](./ACCEPTANCE.md)。alpha.1 仍排除，旧发行范围和独立学习架构保留。
+
 ## M49：DSH 0.2.3-alpha.2（2026-11-23）
 
 新增 alpha.2 精确源码，保留全部旧宿主；协调 SDK 与 vendor，修复设置迁移的 Cordis root API 兼容。默认保持 rc.5，alpha.2 需 Node ^24.22.3 或 >=26.13.1。alpha.1 的 npm SDK 与 CLI 均有上游 vendor 导出不匹配，已排除于最终支持范围，见[验收矩阵](./ACCEPTANCE.md)。
