@@ -1,5 +1,5 @@
 {
-  "developmentVersion": "0.2.3-alpha.2",
+  "developmentVersion": "0.2.3-alpha.3",
   "hosts": [
     {
       "version": "0.1.2-rc.1",
@@ -298,6 +298,17 @@
     {
       "version": "0.2.3-alpha.2",
       "sha": "4b399c39a6d1479cd84ca591b4d7c88e24d38a96",
+      "sessionById": true,
+      "accountSettings": true,
+      "settingsMigration": true,
+      "realtimeToggle": false,
+      "apiKeyOnboardingChoice": true,
+      "settingsAccountMenu": true,
+      "apiProviderLabel": true
+    },
+    {
+      "version": "0.2.3-alpha.3",
+      "sha": "841f76d3c51966375ebed9b25512ebce4ac02079",
       "sessionById": true,
       "accountSettings": true,
       "settingsMigration": true,
