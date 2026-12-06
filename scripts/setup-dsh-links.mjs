@@ -133,10 +133,14 @@ function reactIdentity(sourceRoot) {
 function main() {
   const sourceRoot = resolveSourceRoot()
   const version = JSON.parse(readFileSync(join(sourceRoot, 'package.json'), 'utf8')).version
-  requireDshHost(version)
+  const host = requireDshHost(version)
   const available = collectPackages(sourceRoot)
   // dsh-error was introduced in rc.2 as a development peer of dsh-llm.
-  const required = requiredDshPackages().filter(name => name !== '@deepseek-ai/dsh-error' || available.has(name))
+  const required = requiredDshPackages().filter(name => {
+    if (name === '@deepseek-ai/dsh-error') return available.has(name)
+    if (name === '@deepseek-ai/dsh-session-data' || name === '@deepseek-ai/dsh-session-store') return host.splitSession === true
+    return true
+  })
   const missing = required.filter(name => !available.has(name))
   if (missing.length > 0) throw new Error(`DSH source tree is missing peers: ${missing.join(', ')}`)
   const links = new Map(required.map(name => [name, available.get(name)]))

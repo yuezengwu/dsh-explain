@@ -1,4 +1,4 @@
-import { appendSystemContext, observedSession, settledAssistant } from './session-fixture.ts'
+import { createFixtureSession, appendSystemContext, observedSession, settledAssistant } from './session-fixture.ts'
 import { describe, expect, it } from 'vitest'
 import {
   ToolCallId,
@@ -6,7 +6,7 @@ import {
   createToolResultMessage,
   createUserMessage,
 } from '@deepseek-ai/dsh-llm'
-import { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@deepseek-ai/dsh-session'
 import { ObservationId } from '../src/brands.ts'
 import type { AuxiliaryContext, SourceCapsule } from '../src/domain.ts'
 import {
@@ -45,7 +45,7 @@ function capsule(source: string, turn: number, observedAt: number): SourceCapsul
 
 describe('completed-turn source observation', () => {
   it('captures human text, assistant text, and bounded tool results without synthetic context', async () => {
-    const session = Session.create(SessionId('source-a'))
+    const session = createFixtureSession(SessionId('source-a'))
     session.append('turn/start', { turn: 1 })
     session.append('step/start', { turn: 1, step: 1 })
     appendSystemContext(session, 'private system instructions')
@@ -101,7 +101,7 @@ describe('completed-turn source observation', () => {
   })
 
   it('rejects cancelled and step-free turns', async () => {
-    const cancelled = Session.create(SessionId('cancelled'))
+    const cancelled = createFixtureSession(SessionId('cancelled'))
     cancelled.append('turn/start', { turn: 1 })
     const cancelledEnd = cancelled.append('turn/end', {
       turn: 1,
@@ -109,14 +109,14 @@ describe('completed-turn source observation', () => {
     })
     expect(await captureSourceCapsule(observedSession(cancelled), cancelledEnd, 100)).toBeUndefined()
 
-    const empty = Session.create(SessionId('empty'))
+    const empty = createFixtureSession(SessionId('empty'))
     empty.append('turn/start', { turn: 1 })
     const emptyEnd = empty.append('turn/end', { turn: 1, reason: { kind: 'completed' } })
     expect(await captureSourceCapsule(observedSession(empty), emptyEnd, 100)).toBeUndefined()
   })
 
   it('pairs a manual request with the latest completed source turn or an empty-session marker', async () => {
-    const session = Session.create(SessionId('manual-source'))
+    const session = createFixtureSession(SessionId('manual-source'))
     session.append('turn/start', { turn: 1 })
     session.append('step/start', { turn: 1, step: 1 })
     session.append('user/message', createUserMessage({
@@ -144,7 +144,7 @@ describe('completed-turn source observation', () => {
       },
     })
 
-    const empty = Session.create(SessionId('manual-empty'))
+    const empty = createFixtureSession(SessionId('manual-empty'))
     expect(await captureManualExplainTarget(observedSession(empty), 'Explain discriminated unions', 10_000)).toMatchObject({
       request: 'Explain discriminated unions',
       capsule: { turn: 0, endSeq: 0, assistantText: '', tools: [] },
@@ -152,7 +152,7 @@ describe('completed-turn source observation', () => {
   })
 
   it('locates selected assistant, tool, and context text without guessing an unavailable source', async () => {
-    const session = Session.create(SessionId('selection-source'))
+    const session = createFixtureSession(SessionId('selection-source'))
     session.append('turn/start', { turn: 1 })
     session.append('step/start', { turn: 1, step: 1 })
     session.append('user/message', createUserMessage({
@@ -219,7 +219,7 @@ describe('completed-turn source observation', () => {
   })
 
   it('allows an explicit source to bind a max-tokens answer without admitting it to autonomous observation', async () => {
-    const session = Session.create(SessionId('max-token-source'))
+    const session = createFixtureSession(SessionId('max-token-source'))
     session.append('turn/start', { turn: 1 })
     session.append('step/start', { turn: 1, step: 1 })
     session.append('assistant/message', settledAssistant({

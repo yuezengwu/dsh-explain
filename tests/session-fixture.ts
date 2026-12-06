@@ -1,7 +1,32 @@
 import { auxiliarySystemMessage } from '../src/message-compat.ts'
 import { observeSession } from '../src/observer.ts'
 import { type AssistantMessage, type Message } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, type Session } from '@deepseek-ai/dsh-session'
+import type { Context } from '@deepseek-ai/cordis'
+import * as sessionSdk from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION, type Session, type SessionId } from '@deepseek-ai/dsh-session'
+
+const legacySession = sessionSdk as typeof sessionSdk & {
+  readonly default?: typeof import('@deepseek-ai/dsh-session-store').default
+  readonly Session?: { create(id: SessionId): Session }
+}
+const splitSession = legacySession.Session === undefined
+  ? await Promise.all([import('@deepseek-ai/dsh-session-store'), import('@deepseek-ai/dsh-session-data')])
+  : undefined
+
+// In source-linked tests the legacy and split packages have different private
+// types; the selected plugin and fixture always belong to the active SDK.
+export const sessionStorePlugin = (splitSession?.[0].default ?? legacySession.default) as unknown as (ctx: Context) => void
+
+export function createFixtureSession(id: SessionId): Session {
+  if (!splitSession) return legacySession.Session!.create(id)
+  const [{ Session }, { ArraySessionData }] = splitSession
+  // The older SDKs expose Session.create but do not all export this validator.
+  const { checkSessionLog } = sessionSdk as unknown as {
+    checkSessionLog(id: SessionId, header: undefined, seed: undefined, inherited: undefined, mode: 'snapshot'): ConstructorParameters<typeof ArraySessionData>[0]
+  }
+  const log = checkSessionLog(id, undefined, undefined, undefined, 'snapshot')
+  return Session.fromData(new ArraySessionData(log), { mode: 'create' }) as unknown as Session
+}
 
 /** Synthetic settled message accepted by DSH v1, v2 and v3 Session formats. */
 export function settledAssistant<T extends { turn: number; step: number; message: AssistantMessage }>(data: T): T & { stream: never[] } {

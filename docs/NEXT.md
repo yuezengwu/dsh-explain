@@ -1,5 +1,9 @@
 # dsh-explain 迭代计划
 
+## M51：DSH 0.2.3-alpha.4（2026-12-06）
+
+固定新版 SDK，适配 Session Store 和 Session Data 的测试夹具，保留旧宿主与默认 rc.5。36 个固定宿主、发布包及独立 npm CLI 的验证范围见[验收矩阵](./ACCEPTANCE.md)。
+
 ## M50：DSH 0.2.3-alpha.3（2026-11-29）
 
 协调 React 19 与新版客户端插件 SDK，保留旧宿主和默认 rc.5；三十五个固定宿主、发布包与独立 npm CLI 验证范围见[验收矩阵](./ACCEPTANCE.md)。alpha.1 仍排除，旧发行范围和独立学习架构保留。

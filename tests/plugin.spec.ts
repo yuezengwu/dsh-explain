@@ -1,4 +1,4 @@
-import { historyReader, settledAssistant } from './session-fixture.ts'
+import { createFixtureSession, sessionStorePlugin, historyReader, settledAssistant } from './session-fixture.ts'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -13,7 +13,7 @@ import LlmService, {
   type LlmResolvedModelInfo,
   type StreamChunk,
 } from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { type Session, SessionId } from '@deepseek-ai/dsh-session'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import { SettingsConflictError, type SettingsNamespace } from '@deepseek-ai/dsh-settings'
 import { RuntimeSettings, type ExplainRuntimeSettings } from '../src/config.ts'
@@ -24,7 +24,7 @@ import { Config, apply, inject, name } from '../src/index.ts'
 const directories: string[] = []
 const sourceSessions = new Map<string, Session>()
 function createSourceSession(id: ReturnType<typeof SessionId>): Session {
-  const session = Session.create(id)
+  const session = createFixtureSession(id)
   sourceSessions.set(id, session)
   return session
 }
@@ -119,7 +119,7 @@ describe('dsh-explain plugin lifecycle', () => {
     const dshHome = mkdtempSync(join(tmpdir(), 'dsh-explain-plugin-'))
     directories.push(dshHome)
     const ctx = new Context()
-    const sessions = ctx.plugin(SessionStore)
+    const sessions = ctx.plugin(sessionStorePlugin)
     await sessions
     const llm = ctx.plugin(LlmService)
     await llm
