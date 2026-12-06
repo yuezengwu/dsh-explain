@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@deepseek-ai/dsh-session'
 import type { SessionController } from '@deepseek-ai/dsh-api-session-controller'
 import { captureManualExplainTarget, observeSession } from '../src/observer.ts'
-import { historyReader } from './session-fixture.ts'
+import { createFixtureSession, historyReader } from './session-fixture.ts'
 
 describe('asynchronous source history', () => {
   it('reads one fixed cut while the live Session advances, without synchronous Session readers', async () => {
-    const session = Session.create(SessionId('fixed-cut'))
+    const session = createFixtureSession(SessionId('fixed-cut'))
     session.append('turn/start', { turn: 1 })
     const cut = session.seq
     const metadata = { id: session.id, header: session.header, seq: cut }
@@ -26,7 +26,7 @@ describe('asynchronous source history', () => {
   })
 
   it('discards a page that arrives after cancellation', async () => {
-    const session = Session.create(SessionId('cancel-page'))
+    const session = createFixtureSession(SessionId('cancel-page'))
     session.append('turn/start', { turn: 1 })
     const abort = new AbortController()
     const reader = historyReader(session)
@@ -40,7 +40,7 @@ describe('asynchronous source history', () => {
   })
 
   it('rejects a stalled page instead of looping indefinitely', async () => {
-    const session = Session.create(SessionId('stalled-page'))
+    const session = createFixtureSession(SessionId('stalled-page'))
     session.append('turn/start', { turn: 1 })
     const observed = observeSession(session, {
       page: async () => ({ records: [], hasMore: true, cursor: session.seq - 1 }),
@@ -50,7 +50,7 @@ describe('asynchronous source history', () => {
   })
 
   it('advances past legacy packed chunks without treating them as source text', async () => {
-    const session = Session.create(SessionId('legacy-chunks'))
+    const session = createFixtureSession(SessionId('legacy-chunks'))
     session.append('turn/start', { turn: 1 })
     session.append('step/start', { turn: 1, step: 1 })
     const cursors: number[] = []

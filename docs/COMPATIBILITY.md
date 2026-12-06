@@ -1,10 +1,18 @@
 # DSH 兼容约定
 
-核验日期：2026-11-29（CLI npm latest / next：0.2.2-rc.5；alpha：0.2.3-alpha.3）。
+核验日期：2026-12-06（CLI npm latest / next：0.2.2-rc.5；alpha：0.2.3-alpha.4）。
 
 <a id="current-npm-next-verification"></a>
 
 ## 当前 npm 渠道与验证
+
+### M51：DSH 0.2.3-alpha.4（2026-12-06）
+
+官方 [alpha.4](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4) 固定 `da0d9842537f4ce472691d53ad9467eaa5a0b0a8`。CLI 的 `latest=next=0.2.2-rc.5`、`alpha=0.2.3-alpha.4`；store 的 `latest=0.1.2-alpha.2`、`next=0.2.2-rc.5`、`alpha=0.2.3-alpha.4`。默认仍固定 rc.5。开发 SDK 固定 alpha.4，搭配 Cordis 4.2.0-alpha.3、Schemastery 3.20.0-alpha.3；宿主需要 Node `^24.22.3 || >=26.13.1`。
+
+alpha.4 会话实现迁至 Session Store 和 Session Data，测试和 Web 种子按宿主使用对应的官方实现。原始 alpha.4 store 单独导入会缺少 Zustand；对该精确版本补充其源码声明的 Immer / Zustand 依赖。发布 SDK 冻结安装、类型、109 项测试、构建和实际 tarball 通过；固定源码安装与构建 10/10。同一 tarball 在固定源码通过 8 个 Web 和 3 个 M6 场景，实际 npm CLI 另通过 8 个 Web 场景。
+
+CI 矩阵包含全部 36 个固定源码宿主。Explain v0.3.1 的发行支持仍截至 DSH 0.1.6-alpha.2。所有新增宿主场景为隔离无密钥验证，真实模型和 Desktop 未实测。
 
 ### M50：DSH 0.2.3-alpha.3（2026-11-29）
 
@@ -146,6 +154,7 @@ M29（2026-10-09）保留当时十七个版本与 SHA，并增加兼容一致性
 | DSH 0.2.2-rc.5 源码 | `0.2.2-rc.5` | `9c2670d3bce5275e0d1610272958121af87787bb` | 类型检查、108 项测试、8 个 Web 场景、3 个 M6 场景 |
 | 官方精确源码 | `0.2.3-alpha.2` | `4b399c39a6d1479cd84ca591b4d7c88e24d38a96` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
 | 官方精确源码 | `0.2.3-alpha.3` | `841f76d3c51966375ebed9b25512ebce4ac02079` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
+| 官方精确源码 | `0.2.3-alpha.4` | `da0d9842537f4ce472691d53ad9467eaa5a0b0a8` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
 
 [官方 0.2.1-rc.3](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.1-rc.3) 于 2026-10-23 15:26:39 UTC 发布，tag 直接固定源码 `1f81c047fc48fa190a683e469daa699857e9afe8`。2026-10-24 核对 CLI npm `latest=0.2.1-rc.2`、`next=0.2.1-rc.3`、`alpha=0.2.1-alpha.5`；store 自身为 `latest=0.1.2-alpha.2`、`next=0.2.1-rc.3`、`alpha=0.2.1-alpha.5`。M36 固定 rc.3 开发发布包，协调锁文件、精确 peer、引擎、清单和 CI，保留全部二十三个旧宿主并扩至二十四版。新的 More 菜单与草稿选项不要求 Explain 改用新接口；原始 store 仍可复现缺失 Zustand，因此只追加 rc.3 精确补丁。业务源码、Host/Client bundle、旧 golden、SQLite schema 4 与 backup v3 不变；TypeRT 产物重新生成。发布包及固定源码验收见 [M36](./ACCEPTANCE.md)，新 Explain 标签、真实 provider、账号模型、Desktop 与 Session 降级不在本轮范围。
 

@@ -12,6 +12,8 @@ export interface DshHost {
   readonly apiKeyOnboardingChoice?: boolean
   /** Settings is reached through the sidebar account menu. */
   readonly settingsAccountMenu?: boolean
+  /** Session implementation lives in the separate store and data SDKs. */
+  readonly splitSession?: boolean
   /** The official provider catalog displays “DeepSeek API”. */
   readonly apiProviderLabel?: boolean
 }

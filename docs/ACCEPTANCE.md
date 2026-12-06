@@ -1,5 +1,9 @@
 # dsh-explain 验收矩阵
 
+## M51：DSH 0.2.3-alpha.4（2026-12-06）
+
+固定官方 alpha.4，保留此前 35 个宿主。会话测试使用对应宿主的真实 Store 与 Data，发布 SDK 的冻结安装、类型、109 项测试和构建通过。同一发布依赖 tarball 在固定源码通过 8 个 Web 与 3 个 M6 场景，实际 npm CLI 的 8 个 Web 场景另行通过。SHA、依赖修复和验收边界见[兼容约定](./COMPATIBILITY.md)。
+
 ## M50：DSH 0.2.3-alpha.3（2026-11-29）
 
 新增第三十五个固定宿主，保留全部旧版本。React 19 开发依赖与 React 18/19 peer、精确 store 缺依赖修复及验证边界见[兼容约定](./COMPATIBILITY.md)。发布依赖包在新固定源码通过 8 Web / 3 M6，实际 npm alpha.3 CLI 的 8 Web 另行通过；固定源码 build 10/10、源码链接类型、109 项测试和构建通过。35 个源码宿主与发布包检查的当前提交 / main CI、不可变安装和包比对随 PR 保存。所有本地场景均为隔离无密钥验证；不增加真实模型或 Desktop 证据。

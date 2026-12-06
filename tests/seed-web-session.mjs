@@ -31,7 +31,9 @@ const events = replayModule.parseSessionLog(fixture)
 const sessionId = sessionModule.SessionId(sessionIdText)
 const context = new Context()
 try {
-  await context.plugin(sessionModule.default ?? sessionModule)
+  const sessionStore = sessionModule.default
+    ?? (await load('packages/core/session-store', '@deepseek-ai/dsh-session-store')).default
+  await context.plugin(sessionStore)
   await context.plugin(persistenceModule.default ?? persistenceModule, { root: persistenceRoot })
   const meta = {
     version: sessionModule.SESSION_FORMAT_VERSION,

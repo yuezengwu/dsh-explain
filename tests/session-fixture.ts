@@ -1,7 +1,37 @@
 import { auxiliarySystemMessage } from '../src/message-compat.ts'
 import { observeSession } from '../src/observer.ts'
 import { type AssistantMessage, type Message } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, type Session } from '@deepseek-ai/dsh-session'
+import type { Context } from '@deepseek-ai/cordis'
+import * as sessionSdk from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION, type Session, type SessionId } from '@deepseek-ai/dsh-session'
+
+type SessionStorePlugin = (ctx: Context) => void
+
+const sessionApi = sessionSdk as typeof sessionSdk & {
+  readonly default?: SessionStorePlugin
+  readonly Session?: { create(id: SessionId): Session }
+  readonly checkSessionLog?: (id: SessionId, header: undefined, seed: undefined, inherited: undefined, mode: 'snapshot') => unknown
+}
+
+// Resolve implementations at runtime so their Cordis declarations never
+// enter the type graph for a source-linked legacy host.
+const storePackage = '@deepseek-ai/dsh-session-store'
+const dataPackage = '@deepseek-ai/dsh-session-data'
+const splitSession: [
+  { default: SessionStorePlugin; Session: { fromData(data: unknown, options: { mode: 'create' }): Session } },
+  { ArraySessionData: new (log: unknown) => unknown },
+] | undefined = sessionApi.Session === undefined
+  ? await Promise.all([import(storePackage), import(dataPackage)])
+  : undefined
+
+export const sessionStorePlugin = splitSession?.[0].default ?? sessionApi.default!
+
+export function createFixtureSession(id: SessionId): Session {
+  if (!splitSession) return sessionApi.Session!.create(id)
+  const [{ Session }, { ArraySessionData }] = splitSession
+  const log = sessionApi.checkSessionLog!(id, undefined, undefined, undefined, 'snapshot')
+  return Session.fromData(new ArraySessionData(log), { mode: 'create' })
+}
 
 /** Synthetic settled message accepted by DSH v1, v2 and v3 Session formats. */
 export function settledAssistant<T extends { turn: number; step: number; message: AssistantMessage }>(data: T): T & { stream: never[] } {
