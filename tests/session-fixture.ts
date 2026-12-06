@@ -5,27 +5,32 @@ import type { Context } from '@deepseek-ai/cordis'
 import * as sessionSdk from '@deepseek-ai/dsh-session'
 import { SESSION_FORMAT_VERSION, type Session, type SessionId } from '@deepseek-ai/dsh-session'
 
-const legacySession = sessionSdk as typeof sessionSdk & {
-  readonly default?: typeof import('@deepseek-ai/dsh-session-store').default
+type SessionStorePlugin = (ctx: Context) => void
+
+const sessionApi = sessionSdk as typeof sessionSdk & {
+  readonly default?: SessionStorePlugin
   readonly Session?: { create(id: SessionId): Session }
+  readonly checkSessionLog?: (id: SessionId, header: undefined, seed: undefined, inherited: undefined, mode: 'snapshot') => unknown
 }
-const splitSession = legacySession.Session === undefined
-  ? await Promise.all([import('@deepseek-ai/dsh-session-store'), import('@deepseek-ai/dsh-session-data')])
+
+// Resolve implementations at runtime so their Cordis declarations never
+// enter the type graph for a source-linked legacy host.
+const storePackage = '@deepseek-ai/dsh-session-store'
+const dataPackage = '@deepseek-ai/dsh-session-data'
+const splitSession: [
+  { default: SessionStorePlugin; Session: { fromData(data: unknown, options: { mode: 'create' }): Session } },
+  { ArraySessionData: new (log: unknown) => unknown },
+] | undefined = sessionApi.Session === undefined
+  ? await Promise.all([import(storePackage), import(dataPackage)])
   : undefined
 
-// In source-linked tests the legacy and split packages have different private
-// types; the selected plugin and fixture always belong to the active SDK.
-export const sessionStorePlugin = (splitSession?.[0].default ?? legacySession.default) as unknown as (ctx: Context) => void
+export const sessionStorePlugin = splitSession?.[0].default ?? sessionApi.default!
 
 export function createFixtureSession(id: SessionId): Session {
-  if (!splitSession) return legacySession.Session!.create(id)
+  if (!splitSession) return sessionApi.Session!.create(id)
   const [{ Session }, { ArraySessionData }] = splitSession
-  // The older SDKs expose Session.create but do not all export this validator.
-  const { checkSessionLog } = sessionSdk as unknown as {
-    checkSessionLog(id: SessionId, header: undefined, seed: undefined, inherited: undefined, mode: 'snapshot'): ConstructorParameters<typeof ArraySessionData>[0]
-  }
-  const log = checkSessionLog(id, undefined, undefined, undefined, 'snapshot')
-  return Session.fromData(new ArraySessionData(log), { mode: 'create' }) as unknown as Session
+  const log = sessionApi.checkSessionLog!(id, undefined, undefined, undefined, 'snapshot')
+  return Session.fromData(new ArraySessionData(log), { mode: 'create' })
 }
 
 /** Synthetic settled message accepted by DSH v1, v2 and v3 Session formats. */
