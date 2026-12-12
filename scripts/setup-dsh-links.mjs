@@ -139,6 +139,7 @@ function main() {
   const required = requiredDshPackages().filter(name => {
     if (name === '@deepseek-ai/dsh-error') return available.has(name)
     if (name === '@deepseek-ai/dsh-session-data' || name === '@deepseek-ai/dsh-session-store') return host.splitSession === true
+    if (name === '@deepseek-ai/dsh-session-data-persisted' || name === '@deepseek-ai/dsh-session-persistence') return host.projectionUsesSessionData === true
     return true
   })
   const missing = required.filter(name => !available.has(name))

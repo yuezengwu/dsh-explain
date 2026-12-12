@@ -1,5 +1,9 @@
 # dsh-explain 迭代计划
 
+## M52：DSH 0.3.0-alpha.1（2026-12-12）
+
+新版会话投影使用宿主提供的 Session Data，保留旧宿主和默认 rc.5。37 个固定宿主、发布包及独立 npm CLI 的验证范围见[验收矩阵](./ACCEPTANCE.md)。
+
 ## M51：DSH 0.2.3-alpha.4（2026-12-06）
 
 固定新版 SDK，适配 Session Store 和 Session Data 的测试夹具，保留旧宿主与默认 rc.5。36 个固定宿主、发布包及独立 npm CLI 的验证范围见[验收矩阵](./ACCEPTANCE.md)。

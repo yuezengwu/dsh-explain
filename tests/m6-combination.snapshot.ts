@@ -249,7 +249,8 @@ describe('M6 Explain-owned shortcuts', () => {
     await selectionAction.click()
     const composer = page.getByRole('textbox', { name: COMPOSER_LABEL })
     await expect.poll(() => composer.textContent()).toBe(`/explain --selection ${text}`)
-    await composer.click()
+    // Use the keyboard to clear the draft even when the host shows a composer notice.
+    await composer.focus()
     await composer.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A')
     await composer.press('Backspace')
     await expect.poll(() => composer.textContent()).toBe('')

@@ -1,3 +1,4 @@
+import { mountFixtureSessionData } from './session-fixture.ts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, type Fiber } from '@deepseek-ai/cordis'
 import LlmService, {
@@ -151,6 +152,11 @@ async function setup(
   const llm = ctx.plugin(LlmService)
   serviceFibers.push(llm)
   await llm
+  const data = mountFixtureSessionData(ctx)
+  if (data) {
+    serviceFibers.push(data)
+    await data
+  }
   const projections = ctx.plugin(SessionProjectionRegistry)
   serviceFibers.push(projections)
   await projections

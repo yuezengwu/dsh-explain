@@ -1,10 +1,18 @@
 # DSH 兼容约定
 
-核验日期：2026-12-06（CLI npm latest / next：0.2.2-rc.5；alpha：0.2.3-alpha.4）。
+核验日期：2026-12-12（CLI npm latest / next：0.2.2-rc.5；alpha：0.3.0-alpha.1）。
 
 <a id="current-npm-next-verification"></a>
 
 ## 当前 npm 渠道与验证
+
+### M52：DSH 0.3.0-alpha.1（2026-12-12）
+
+官方源码固定在 `741a7ae1a55f760398cf93ae3fd9dbd97cb07e90`，保留此前 36 个宿主。CLI npm 为 `latest=next=0.2.2-rc.5`、`alpha=0.3.0-alpha.1`。store 独立为 `latest=0.1.2-alpha.2`、`next=0.2.2-rc.5`、`alpha=0.3.0-alpha.1`。开发 SDK 固定 0.3.0-alpha.1，搭配 Cordis 4.2.0-alpha.4 和 Schemastery 3.20.0-alpha.4。该宿主需要 Node `^24.22.3 || >=26.13.1`。[官方发布](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-alpha.1)
+
+会话投影夹具按宿主挂载官方 Session Data。独立导入原始 store 发布包仍因缺少 Zustand 失败，对该精确版本补充 Immer 和 Zustand。发布 SDK 通过冻结安装、类型、109 项测试、构建与 tarball 检查。固定源码通过 11 个构建任务。同一包通过固定源码上的 8 个 Web 场景和 3 个 M6 场景，实发 npm CLI 另通过 8 个 Web 场景。M6 通过键盘清空草稿，覆盖宿主显示输入区提示时的草稿编辑。
+
+Explain v0.3.1 的发行支持截至 DSH 0.1.6-alpha.2。本轮宿主验证使用隔离配置，真实模型和 Desktop 仍未实测。
 
 ### M51：DSH 0.2.3-alpha.4（2026-12-06）
 
@@ -155,6 +163,7 @@ M29（2026-10-09）保留当时十七个版本与 SHA，并增加兼容一致性
 | 官方精确源码 | `0.2.3-alpha.2` | `4b399c39a6d1479cd84ca591b4d7c88e24d38a96` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
 | 官方精确源码 | `0.2.3-alpha.3` | `841f76d3c51966375ebed9b25512ebce4ac02079` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
 | 官方精确源码 | `0.2.3-alpha.4` | `da0d9842537f4ce472691d53ad9467eaa5a0b0a8` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
+| 官方精确源码 | `0.3.0-alpha.1` | `741a7ae1a55f760398cf93ae3fd9dbd97cb07e90` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
 
 [官方 0.2.1-rc.3](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.1-rc.3) 于 2026-10-23 15:26:39 UTC 发布，tag 直接固定源码 `1f81c047fc48fa190a683e469daa699857e9afe8`。2026-10-24 核对 CLI npm `latest=0.2.1-rc.2`、`next=0.2.1-rc.3`、`alpha=0.2.1-alpha.5`；store 自身为 `latest=0.1.2-alpha.2`、`next=0.2.1-rc.3`、`alpha=0.2.1-alpha.5`。M36 固定 rc.3 开发发布包，协调锁文件、精确 peer、引擎、清单和 CI，保留全部二十三个旧宿主并扩至二十四版。新的 More 菜单与草稿选项不要求 Explain 改用新接口；原始 store 仍可复现缺失 Zustand，因此只追加 rc.3 精确补丁。业务源码、Host/Client bundle、旧 golden、SQLite schema 4 与 backup v3 不变；TypeRT 产物重新生成。发布包及固定源码验收见 [M36](./ACCEPTANCE.md)，新 Explain 标签、真实 provider、账号模型、Desktop 与 Session 降级不在本轮范围。
 

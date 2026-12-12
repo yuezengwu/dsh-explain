@@ -2,6 +2,7 @@ import { auxiliarySystemMessage } from '../src/message-compat.ts'
 import { observeSession } from '../src/observer.ts'
 import { type AssistantMessage, type Message } from '@deepseek-ai/dsh-llm'
 import type { Context } from '@deepseek-ai/cordis'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import * as sessionSdk from '@deepseek-ai/dsh-session'
 import { SESSION_FORMAT_VERSION, type Session, type SessionId } from '@deepseek-ai/dsh-session'
 
@@ -26,11 +27,21 @@ const splitSession: [
 
 export const sessionStorePlugin = splitSession?.[0].default ?? sessionApi.default!
 
-export function createFixtureSession(id: SessionId): Session {
+const projectionInject = (SessionProjectionRegistry as { readonly inject?: unknown }).inject
+const persistedDataPackage = '@deepseek-ai/dsh-session-data-persisted'
+const dataService = Array.isArray(projectionInject) && projectionInject.includes('sessionData')
+  ? (await import(persistedDataPackage)).default as SessionStorePlugin
+  : undefined
+
+export function mountFixtureSessionData(ctx: Context) {
+  return dataService ? ctx.plugin(dataService) : undefined
+}
+
+export function createFixtureSession(id: SessionId, sessionData?: unknown): Session {
   if (!splitSession) return sessionApi.Session!.create(id)
   const [{ Session }, { ArraySessionData }] = splitSession
-  const log = sessionApi.checkSessionLog!(id, undefined, undefined, undefined, 'snapshot')
-  return Session.fromData(new ArraySessionData(log), { mode: 'create' })
+  const data = sessionData ?? new ArraySessionData(sessionApi.checkSessionLog!(id, undefined, undefined, undefined, 'snapshot'))
+  return Session.fromData(data, { mode: 'create' })
 }
 
 /** Synthetic settled message accepted by DSH v1, v2 and v3 Session formats. */
