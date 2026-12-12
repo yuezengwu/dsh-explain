@@ -39,7 +39,8 @@ jobs:
 
   assembled:
     needs: verify
-    runs-on: ubuntu-latest
+    # Playwright installs browser libraries from the runner image's apt sources.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
