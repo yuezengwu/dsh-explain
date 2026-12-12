@@ -14,6 +14,8 @@ export interface DshHost {
   readonly settingsAccountMenu?: boolean
   /** Session implementation lives in the separate store and data SDKs. */
   readonly splitSession?: boolean
+  /** The projection registry requires a mounted Session Data service. */
+  readonly projectionUsesSessionData?: boolean
   /** The official provider catalog displays “DeepSeek API”. */
   readonly apiProviderLabel?: boolean
 }

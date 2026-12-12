@@ -1,4 +1,4 @@
-import { createFixtureSession, sessionStorePlugin, historyReader, settledAssistant } from './session-fixture.ts'
+import { createFixtureSession, mountFixtureSessionData, sessionStorePlugin, historyReader, settledAssistant } from './session-fixture.ts'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -23,8 +23,15 @@ import { Config, apply, inject, name } from '../src/index.ts'
 
 const directories: string[] = []
 const sourceSessions = new Map<string, Session>()
-function createSourceSession(id: ReturnType<typeof SessionId>): Session {
-  const session = createFixtureSession(id)
+const sourceData: { close(): Promise<void> }[] = []
+
+async function createSourceSession(ctx: Context, id: ReturnType<typeof SessionId>): Promise<Session> {
+  // The new projection state is registered on the real context's data provider.
+  // Earlier hosts keep their original event-only fixture.
+  const dataService = ctx.get('sessionData') as { create(id: ReturnType<typeof SessionId>): Promise<{ close(): Promise<void> }> } | undefined
+  const data = await dataService?.create(id)
+  if (data) sourceData.push(data)
+  const session = createFixtureSession(id, data)
   sourceSessions.set(id, session)
   return session
 }
@@ -119,6 +126,8 @@ describe('dsh-explain plugin lifecycle', () => {
     const dshHome = mkdtempSync(join(tmpdir(), 'dsh-explain-plugin-'))
     directories.push(dshHome)
     const ctx = new Context()
+    const data = mountFixtureSessionData(ctx)
+    await data
     const sessions = ctx.plugin(sessionStorePlugin)
     await sessions
     const llm = ctx.plugin(LlmService)
@@ -211,7 +220,7 @@ describe('dsh-explain plugin lifecycle', () => {
         },
         status: { enabled: true, routeReady: true, contextWindow: 128_000 },
       })
-      const session = createSourceSession(SessionId('manual-command-source'))
+      const session = await createSourceSession(ctx, SessionId('manual-command-source'))
       const agent = { session, ctx: new Context() } as never
       const messagesBefore = session.deriveMessages()
       expect(ctx.commands.list(agent)).toContainEqual({
@@ -275,7 +284,7 @@ describe('dsh-explain plugin lifecycle', () => {
         },
       })
 
-      const selectionSession = createSourceSession(SessionId('selection-command-source'))
+      const selectionSession = await createSourceSession(ctx, SessionId('selection-command-source'))
       appendCompletedTurn(selectionSession, 'Selected explanation target.')
       await expect(ctx.commands.execute(
         { session: selectionSession, ctx: new Context() } as never,
@@ -291,7 +300,7 @@ describe('dsh-explain plugin lifecycle', () => {
         sourceTurn: 1,
       })
 
-      const answerSession = createSourceSession(SessionId('answer-command-source'))
+      const answerSession = await createSourceSession(ctx, SessionId('answer-command-source'))
       appendCompletedTurn(answerSession, 'Answer explanation target.')
       await expect(ctx.commands.execute(
         { session: answerSession, ctx: new Context() } as never,
@@ -307,7 +316,7 @@ describe('dsh-explain plugin lifecycle', () => {
         sourceTurn: 1,
       })
       await expect(ctx.commands.execute(
-        { session: createSourceSession(SessionId('missing-answer-source')), ctx: new Context() } as never,
+        { session: await createSourceSession(ctx, SessionId('missing-answer-source')), ctx: new Context() } as never,
         '/explain --suggested 9 Explain the answer.',
         [],
         new AbortController().signal,
@@ -386,7 +395,7 @@ describe('dsh-explain plugin lifecycle', () => {
       const blockedPage = new Promise<void>(resolve => { releasePage = resolve })
       const pageStarted = new Promise<void>(resolve => { signalPage = resolve })
       beforePage = async () => { signalPage(); await blockedPage }
-      const delayedSession = createSourceSession(SessionId('delayed-observation'))
+      const delayedSession = await createSourceSession(ctx, SessionId('delayed-observation'))
       appendCompletedTurn(delayedSession, 'This source must stay cleared.')
       const end = delayedSession.snapshotEvents().at(-1)!
       ctx.emit('session/event', delayedSession, end)
@@ -427,6 +436,8 @@ describe('dsh-explain plugin lifecycle', () => {
       await projections.dispose()
       await llm.dispose()
       await sessions.dispose()
+      for (const entry of sourceData.splice(0)) await entry.close()
+      await data?.dispose()
     }
     rmSync(dshHome, { recursive: true, force: true })
     directories.splice(directories.indexOf(dshHome), 1)

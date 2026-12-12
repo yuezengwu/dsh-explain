@@ -1,5 +1,9 @@
 # dsh-explain 验收矩阵
 
+## M52：DSH 0.3.0-alpha.1（2026-12-12）
+
+保留此前 36 个宿主。新版 SDK 冻结安装、类型、109 项测试和构建通过。同一发布依赖 tarball 在固定源码通过 8 个 Web、3 个 M6 场景，实发 npm CLI 另通过 8 个 Web 场景。源码提交、精确依赖及隔离验收边界见[兼容约定](./COMPATIBILITY.md)。
+
 ## M51：DSH 0.2.3-alpha.4（2026-12-06）
 
 固定官方 alpha.4，保留此前 35 个宿主。会话测试使用对应宿主的真实 Store 与 Data，发布 SDK 的冻结安装、类型、109 项测试和构建通过。同一发布依赖 tarball 在固定源码通过 8 个 Web 与 3 个 M6 场景，实际 npm CLI 的 8 个 Web 场景另行通过。SHA、依赖修复和验收边界见[兼容约定](./COMPATIBILITY.md)。
