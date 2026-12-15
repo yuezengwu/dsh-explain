@@ -122,6 +122,8 @@ jobs:
             sha: 741a7ae1a55f760398cf93ae3fd9dbd97cb07e90
           - version: 0.3.0-rc.1
             sha: bb6cdc38265d7e445b9ae6e18ff025cc918a9b87
+          - version: 0.3.0-rc.2
+            sha: 3c8592f5417a5cb74e52832ac656260f3a3b58ee
     name: DSH ${{ matrix.version }}
     env:
       DSH_SOURCE_DIR: ${{ github.workspace }}/.dsh-source
