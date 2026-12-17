@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img alt="DSH 0.3.0-rc.2" src="https://img.shields.io/badge/DSH-0.3.0--rc.2-4c8bf5">
+  <img alt="DSH 0.3.0-rc.3" src="https://img.shields.io/badge/DSH-0.3.0--rc.3-4c8bf5">
   <a href="https://github.com/yuezengwu/dsh-explain/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/yuezengwu/dsh-explain/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/yuezengwu/dsh-explain/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/yuezengwu/dsh-explain"></a>
   <img alt="本地优先" src="https://img.shields.io/badge/数据-本地优先-2ea44f">
@@ -37,9 +37,16 @@
 
 ## 快速开始
 
-`main` 新增已验证的 DSH 0.3.0-rc.2 固定源码宿主与协调发布 SDK，保留全部 38 个旧宿主。0.2.3-alpha.1 原始 npm SDK 与 CLI 存在上游 vendor 导出不匹配，未纳入支持。尚未发布新的 Explain 标签，最新发布版 `v0.3.1` 的支持范围仍截至 DSH `0.1.6-alpha.2`。精确提交与证据见[兼容约定](https://github.com/yuezengwu/dsh-explain/blob/main/docs/COMPATIBILITY.md)。
+`main` 新增已验证的 DSH 0.3.0-rc.3 固定源码宿主与协调发布 SDK，保留全部 39 个旧宿主。0.2.3-alpha.1 原始 npm SDK 与 CLI 存在上游 vendor 导出不匹配，未纳入支持。尚未发布新的 Explain 标签，最新发布版 `v0.3.1` 的支持范围仍截至 DSH `0.1.6-alpha.2`。精确提交与证据见[兼容约定](https://github.com/yuezengwu/dsh-explain/blob/main/docs/COMPATIBILITY.md)。
 
-2026-12-15 核对，CLI npm `latest` 和 `next` 均指向 `0.3.0-rc.2`，`alpha` 仍为 `0.3.0-alpha.1`。固定已验证的默认版，使用 Node.js ^24.22.3 或 >=26.13.1。
+2026-12-17 核对，CLI npm `latest` 和 `next` 均指向 `0.3.0-rc.3`，`alpha` 仍为 `0.3.0-alpha.1`。固定已验证的默认版，使用 Node.js ^24.22.3 或 >=26.13.1。
+
+```sh
+npx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add github:yuezengwu/dsh-explain#main
+npx @deepseek-ai/dsh@0.3.0-rc.3 --profile web
+```
+
+DSH 0.3.0-rc.2 继续作为回退版本，需要 Node.js ^24.22.3 或 >=26.13.1。
 
 ```sh
 npx @deepseek-ai/dsh@0.3.0-rc.2 plugin --profile web add github:yuezengwu/dsh-explain#main
@@ -132,7 +139,7 @@ Explain 只使用 DSH 第一方 conversation、composer、assistant action 和 s
 
 | 检查 | 当前结果 |
 |---|---|
-| DSH 兼容 | `0.2.1-rc.5` / `0.2.2-rc.1` / `0.2.2-rc.2` / `0.2.2-rc.3` / `0.2.2-rc.4` / `0.2.2-rc.5` / `0.2.3-alpha.3` / `0.2.3-alpha.4` / `0.3.0-alpha.1` / `0.3.0-rc.1` / `0.3.0-rc.2` 发布包；`0.1.2-rc.1`、`0.1.3-alpha.1`、`0.1.3-alpha.2`、`0.1.5-alpha.1`、`0.1.5-alpha.2`、`0.1.5-rc.1`、`0.1.5-rc.2`、`0.1.5-rc.3`、`0.1.6-alpha.1`、`0.1.6-alpha.2`、`0.1.7-alpha.1`、`0.1.7-alpha.2`、`0.1.7-rc.1`、`0.1.7-rc.2`、`0.2.0-rc.1`、`0.2.0-rc.2`、`0.2.1-alpha.1`、`0.2.1-alpha.2`、`0.2.1-alpha.3`、`0.2.1-alpha.4`、`0.2.1-alpha.5`、`0.2.1-rc.1`、`0.2.1-rc.2`、`0.2.1-rc.3`、`0.2.1-rc.4`、`0.2.1-rc.5`、`0.2.2-alpha.2`、`0.2.2-alpha.3`、`0.2.2-rc.1`, `0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.4`、`0.2.2-rc.5`、`0.2.3-alpha.3` 组装源码 |
+| DSH 兼容 | `0.2.1-rc.5` / `0.2.2-rc.1` / `0.2.2-rc.2` / `0.2.2-rc.3` / `0.2.2-rc.4` / `0.2.2-rc.5` / `0.2.3-alpha.3` / `0.2.3-alpha.4` / `0.3.0-alpha.1` / `0.3.0-rc.1` / `0.3.0-rc.2` / `0.3.0-rc.3` 发布包；`0.1.2-rc.1`、`0.1.3-alpha.1`、`0.1.3-alpha.2`、`0.1.5-alpha.1`、`0.1.5-alpha.2`、`0.1.5-rc.1`、`0.1.5-rc.2`、`0.1.5-rc.3`、`0.1.6-alpha.1`、`0.1.6-alpha.2`、`0.1.7-alpha.1`、`0.1.7-alpha.2`、`0.1.7-rc.1`、`0.1.7-rc.2`、`0.2.0-rc.1`、`0.2.0-rc.2`、`0.2.1-alpha.1`、`0.2.1-alpha.2`、`0.2.1-alpha.3`、`0.2.1-alpha.4`、`0.2.1-alpha.5`、`0.2.1-rc.1`、`0.2.1-rc.2`、`0.2.1-rc.3`、`0.2.1-rc.4`、`0.2.1-rc.5`、`0.2.2-alpha.2`、`0.2.2-alpha.3`、`0.2.2-rc.1`, `0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.4`、`0.2.2-rc.5`、`0.2.3-alpha.3` 组装源码 |
 | 单元与集成 | 三十四个源码版本各 108 项测试 |
 | DSH Web 组装验收 | 7 个共有场景；0.1.7、0.2.0 和 0.2.1 增加旧设置迁移与重启恢复 |
 | Explain 自有快捷入口 | 3 个 M6 场景验证卸载、移除及重装；实时停用与重新启用另在 0.1.6-alpha.2 执行 |
