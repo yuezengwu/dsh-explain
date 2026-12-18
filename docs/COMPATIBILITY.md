@@ -1,10 +1,16 @@
 # DSH 兼容约定
 
-核验日期：2026-12-17（CLI npm latest / next：0.3.0-rc.3；alpha：0.3.0-alpha.1）。
+核验日期：2026-12-18（CLI npm latest：0.3.0-rc.3；next：0.3.0-rc.4；alpha：0.3.0-alpha.1）。
 
 <a id="current-npm-next-verification"></a>
 
 ## 当前 npm 渠道与验证
+
+### M56：DSH 0.3.0-rc.4（2026-12-18）
+
+官方 tag 固定源码 `22a53e17f6b4c38096bfa655da76c46f2f9887b3`，保留全部 40 个旧宿主。CLI npm 独立为 `latest=0.3.0-rc.3`、`next=0.3.0-rc.4`、`alpha=0.3.0-alpha.1`。store 独立为 `latest=0.1.2-alpha.2`、`next=0.3.0-rc.4`、`alpha=0.3.0-alpha.1`。 开发 SDK 固定 0.3.0-rc.4，配套 Cordis 4.2.1、Cosmokit 1.10.1、Schemastery 3.20.1 和 Loader 1.2.1。默认安装保留 `0.3.0-rc.3`。两个候选版本均需要 Node `^24.22.3 || >=26.13.1`。[官方发布](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)
+
+独立导入原始 store 仍缺少 Zustand，因此仅为 0.3.0-rc.4 的 store 补齐源码声明的 Immer 与 Zustand。冻结安装、类型检查、109 项测试、构建和打包通过。固定源码通过 11 项构建任务，同一 tarball 通过 8 个 Web 和 3 个 M6 场景，实发 npm CLI 另通过 8 个 Web 场景。固定源码 Web 首次启动超过夹具的 30 秒截止时间，未修改夹具的复跑通过。真实模型、Desktop 和 CUA 操作未实测。Explain v0.3.1 的发行支持截至 DSH 0.1.6-alpha.2。
 
 ### M55：DSH 0.3.0-rc.3（2026-12-17）
 
@@ -145,7 +151,8 @@ M29（2026-10-09）保留当时十七个版本与 SHA，并增加兼容一致性
 | 先前 CLI npm latest 配套 API 发布包 | `0.2.2-rc.5` | 2026-11-19 发布依赖验收 | frozen install、类型检查、108 项测试、构建、实际 pack |
 | 先前 CLI npm next 配套 API 发布包 | `0.3.0-rc.1` | 2026-12-13 发布依赖验收 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
 | 先前 CLI npm latest / next 配套 API 发布包 | `0.3.0-rc.2` | 2026-12-15 发布依赖验收 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
-| CLI npm latest / next 配套 API 发布包 | `0.3.0-rc.3` | 开发依赖与锁文件 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
+| CLI npm latest 配套 API 发布包 | `0.3.0-rc.3` | 2026-12-17 发布依赖验收 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
+| CLI npm next 配套 API 发布包 | `0.3.0-rc.4` | 开发依赖与锁文件 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
 | 先前 CLI npm next 配套 API 发布包 | `0.2.1-rc.3` | 发布包安装与锁文件 | frozen install、类型检查、108 项单元/集成测试、生产构建、实际 pack |
 | 先前 CLI npm alpha 配套 API 发布包 | `0.2.1-alpha.5` | 发布包安装与锁文件 | frozen install、类型检查、108 项单元/集成测试、生产构建、实际 pack |
 | 先前 CLI npm alpha 配套 API 发布包 | `0.2.1-alpha.4` | 2026-10-16 发布包验证 | frozen install、类型检查、108 项单元/集成测试、生产构建、实际 pack |
@@ -194,6 +201,7 @@ M29（2026-10-09）保留当时十七个版本与 SHA，并增加兼容一致性
 | 官方精确源码 | `0.3.0-rc.1` | `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
 | 官方精确源码 | `0.3.0-rc.2` | `3c8592f5417a5cb74e52832ac656260f3a3b58ee` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
 | 官方精确源码 | `0.3.0-rc.3` | `181d6850adc0aee018af2e4d66def7f42f23e3be` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
+| 官方精确源码 | `0.3.0-rc.4` | `22a53e17f6b4c38096bfa655da76c46f2f9887b3` | 类型检查、109 项测试、8 个 Web 场景、3 个 M6 场景 |
 
 [官方 0.2.1-rc.3](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.1-rc.3) 于 2026-10-23 15:26:39 UTC 发布，tag 直接固定源码 `1f81c047fc48fa190a683e469daa699857e9afe8`。2026-10-24 核对 CLI npm `latest=0.2.1-rc.2`、`next=0.2.1-rc.3`、`alpha=0.2.1-alpha.5`；store 自身为 `latest=0.1.2-alpha.2`、`next=0.2.1-rc.3`、`alpha=0.2.1-alpha.5`。M36 固定 rc.3 开发发布包，协调锁文件、精确 peer、引擎、清单和 CI，保留全部二十三个旧宿主并扩至二十四版。新的 More 菜单与草稿选项不要求 Explain 改用新接口；原始 store 仍可复现缺失 Zustand，因此只追加 rc.3 精确补丁。业务源码、Host/Client bundle、旧 golden、SQLite schema 4 与 backup v3 不变；TypeRT 产物重新生成。发布包及固定源码验收见 [M36](./ACCEPTANCE.md)，新 Explain 标签、真实 provider、账号模型、Desktop 与 Session 降级不在本轮范围。
 
