@@ -1,10 +1,12 @@
 # DSH 兼容约定
 
-核验日期：2026-12-18（CLI npm latest：0.3.0-rc.3；next：0.3.0-rc.4；alpha：0.3.0-alpha.1）。
+核验日期：2026-12-19（CLI npm latest / next：0.3.0-rc.4；alpha：0.3.0-alpha.1）。
 
 <a id="current-npm-next-verification"></a>
 
 ## 当前 npm 渠道与验证
+
+2026-12-19，CLI npm `latest` 升至已通过 M56 验收的 `0.3.0-rc.4`，与 `next` 一致。store 的独立标签仍为 `latest=0.1.2-alpha.2`、`next=0.3.0-rc.4`、`alpha=0.3.0-alpha.1`。主分支默认安装改用 `0.3.0-rc.4`；保留 `0.3.0-rc.3` 回退，沿用 2026-12-18 的运行时证据。
 
 ### M56：DSH 0.3.0-rc.4（2026-12-18）
 
@@ -151,8 +153,8 @@ M29（2026-10-09）保留当时十七个版本与 SHA，并增加兼容一致性
 | 先前 CLI npm latest 配套 API 发布包 | `0.2.2-rc.5` | 2026-11-19 发布依赖验收 | frozen install、类型检查、108 项测试、构建、实际 pack |
 | 先前 CLI npm next 配套 API 发布包 | `0.3.0-rc.1` | 2026-12-13 发布依赖验收 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
 | 先前 CLI npm latest / next 配套 API 发布包 | `0.3.0-rc.2` | 2026-12-15 发布依赖验收 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
-| CLI npm latest 配套 API 发布包 | `0.3.0-rc.3` | 2026-12-17 发布依赖验收 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
-| CLI npm next 配套 API 发布包 | `0.3.0-rc.4` | 开发依赖与锁文件 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
+| 先前 CLI npm latest 配套 API 发布包 | `0.3.0-rc.3` | 2026-12-17 发布依赖验收 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
+| CLI npm latest / next 配套 API 发布包 | `0.3.0-rc.4` | 开发依赖与锁文件 | 冻结安装、类型检查、109 项测试、构建、实际 tarball |
 | 先前 CLI npm next 配套 API 发布包 | `0.2.1-rc.3` | 发布包安装与锁文件 | frozen install、类型检查、108 项单元/集成测试、生产构建、实际 pack |
 | 先前 CLI npm alpha 配套 API 发布包 | `0.2.1-alpha.5` | 发布包安装与锁文件 | frozen install、类型检查、108 项单元/集成测试、生产构建、实际 pack |
 | 先前 CLI npm alpha 配套 API 发布包 | `0.2.1-alpha.4` | 2026-10-16 发布包验证 | frozen install、类型检查、108 项单元/集成测试、生产构建、实际 pack |
