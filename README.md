@@ -39,18 +39,18 @@ The 28-second preview runs against real assembled DSH Web `0.1.2-rc.1` with dete
 
 The DSH 0.3.0-rc.4 source host and coordinated published SDK are verified on `main`, preserving all 40 earlier hosts. The original 0.2.3-alpha.1 npm SDK and CLI fail upstream vendor exports and are excluded from support. This is not a new Explain release: `v0.3.1` still supports DSH through `0.1.6-alpha.2`. See the [compatibility contract](https://github.com/yuezengwu/dsh-explain/blob/main/docs/COMPATIBILITY.md) for exact revisions and evidence.
 
-As checked on 2026-12-18, CLI npm `latest` points to `0.3.0-rc.3`, `next` to `0.3.0-rc.4`, and `alpha` to `0.3.0-alpha.1`. Pin the verified default and use Node.js ^24.22.3 or >=26.13.1:
-
-```sh
-npx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add github:yuezengwu/dsh-explain#main
-npx @deepseek-ai/dsh@0.3.0-rc.3 --profile web
-```
-
-Use the verified npm `next` candidate on the same Node.js versions by pinning both commands:
+As checked on 2026-12-19, CLI npm `latest` and `next` point to `0.3.0-rc.4`, and `alpha` points to `0.3.0-alpha.1`. Pin the verified default and use Node.js ^24.22.3 or >=26.13.1:
 
 ```sh
 npx @deepseek-ai/dsh@0.3.0-rc.4 plugin --profile web add github:yuezengwu/dsh-explain#main
 npx @deepseek-ai/dsh@0.3.0-rc.4 --profile web
+```
+
+DSH 0.3.0-rc.3 remains available as a fallback on the same Node.js versions.
+
+```sh
+npx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add github:yuezengwu/dsh-explain#main
+npx @deepseek-ai/dsh@0.3.0-rc.3 --profile web
 ```
 
 DSH 0.3.0-rc.2 remains available as a fallback on Node.js ^24.22.3 or >=26.13.1.

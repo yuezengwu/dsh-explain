@@ -39,18 +39,18 @@
 
 `main` 新增已验证的 DSH 0.3.0-rc.4 固定源码宿主与协调发布 SDK，保留全部 40 个旧宿主。0.2.3-alpha.1 原始 npm SDK 与 CLI 存在上游 vendor 导出不匹配，未纳入支持。尚未发布新的 Explain 标签，最新发布版 `v0.3.1` 的支持范围仍截至 DSH `0.1.6-alpha.2`。精确提交与证据见[兼容约定](https://github.com/yuezengwu/dsh-explain/blob/main/docs/COMPATIBILITY.md)。
 
-2026-12-18 核对，CLI npm `latest` 指向 `0.3.0-rc.3`，`next` 指向 `0.3.0-rc.4`，`alpha` 为 `0.3.0-alpha.1`。固定已验证的默认版，使用 Node.js ^24.22.3 或 >=26.13.1。
-
-```sh
-npx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add github:yuezengwu/dsh-explain#main
-npx @deepseek-ai/dsh@0.3.0-rc.3 --profile web
-```
-
-使用同样的 Node.js 版本体验已验证的 npm `next` 候选版时，固定两条命令中的版本。
+2026-12-19 核对，CLI npm `latest` 和 `next` 均指向 `0.3.0-rc.4`，`alpha` 为 `0.3.0-alpha.1`。固定已验证的默认版，使用 Node.js ^24.22.3 或 >=26.13.1。
 
 ```sh
 npx @deepseek-ai/dsh@0.3.0-rc.4 plugin --profile web add github:yuezengwu/dsh-explain#main
 npx @deepseek-ai/dsh@0.3.0-rc.4 --profile web
+```
+
+使用同样的 Node.js 版本时，可固定到 DSH 0.3.0-rc.3 回退。
+
+```sh
+npx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add github:yuezengwu/dsh-explain#main
+npx @deepseek-ai/dsh@0.3.0-rc.3 --profile web
 ```
 
 DSH 0.3.0-rc.2 继续作为回退版本，需要 Node.js ^24.22.3 或 >=26.13.1。
